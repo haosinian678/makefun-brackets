@@ -6,6 +6,9 @@ CLOSE = {41, 93, 125}
 
 
 def balanced(line: bytes) -> bool:
+    # Fast path: a line with no bracket bytes at all is trivially balanced.
+    if not any(b in OPEN or b in CLOSE for b in line):
+        return True
     stack = []
     for b in line:
         if b in OPEN:
